@@ -4,155 +4,64 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Empat Satu</title>
-    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="icon" href="icon-brand-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon-brand-192.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0d6efd">
+    <meta name="theme-color" content="#172342">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Empat Satu">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        body {
-            background: radial-gradient(1200px circle at 20% 20%, rgba(13, 110, 253, 0.12), transparent 55%),
-                radial-gradient(900px circle at 90% 10%, rgba(220, 53, 69, 0.12), transparent 45%),
-                radial-gradient(1000px circle at 50% 100%, rgba(25, 135, 84, 0.10), transparent 55%);
-        }
-
-        .app-card {
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-        }
-
-        [data-bs-theme="dark"] .app-card {
-            border-color: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-        }
-
-        .score-input {
-            min-width: 72px;
-            max-width: 96px;
-        }
-
-        .input-error {
-            border-color: #dc3545 !important;
-            box-shadow: 0 0 0 .25rem rgba(220, 53, 69, .15) !important;
-        }
-
-        .sticky-actions {
-            position: sticky;
-            bottom: 0;
-            z-index: 10;
-            background: rgba(var(--bs-body-bg-rgb), 0.92);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(0, 0, 0, 0.08);
-        }
-
-        [data-bs-theme="dark"] .sticky-actions {
-            border-top-color: rgba(255, 255, 255, 0.12);
-        }
-
-        .table thead th {
-            white-space: nowrap;
-        }
-
-        .table td,
-        .table th {
-            vertical-align: middle;
-        }
-
-        .fab-mobile {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 20;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            font-size: 24px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-            display: none;
-            align-items: center;
-            justify-content: center;
-        }
-
-        @media (max-width: 575.98px) {
-            .fab-mobile {
-                display: flex;
-            }
-        }
-
-        [data-bs-theme="dark"] .fab-mobile {
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-        }
-
-        .swipe-hint {
-            background: #dc3545 !important;
-            transition: transform 0.15s ease;
-        }
-
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-height: 320px;
-        }
-
-        @media (max-width: 575.98px) {
-            .score-input {
-                min-width: 52px;
-                max-width: 64px;
-                font-size: 0.875rem;
-                padding: 0.25rem;
-            }
-
-            .table th, .table td {
-                font-size: 0.8rem;
-                padding: 0.3rem;
-            }
-
-            .btn-sm-mobile {
-                font-size: 0.8rem;
-                padding: 0.25rem 0.5rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="app.css?v=8">
 </head>
 <body>
-    <nav class="navbar navbar-expand bg-body border-bottom sticky-top">
-        <div class="container">
-            <span class="navbar-brand mb-0 h1 fw-semibold">Empat Satu</span>
-            <div class="d-flex gap-2 ms-auto">
-                <button id="themeToggle" class="btn btn-outline-secondary btn-sm" type="button" title="Ganti tema">
+    <nav class="navbar navbar-expand sticky-top app-navbar">
+        <div class="container page-shell">
+            <span class="navbar-brand mb-0"><span class="brand-mark"><img src="icon-brand-192.png" alt="" width="37" height="37"></span>Empat Satu</span>
+            <div class="nav-actions">
+                <button id="themeToggle" class="btn btn-outline-secondary nav-icon" type="button" title="Ganti tema" aria-label="Ganti tema">
                     <i class="fas fa-moon"></i>
                 </button>
-                <button id="installApp" class="btn btn-outline-success btn-sm" type="button" title="Install aplikasi" style="display:none;">
+                <button id="installApp" class="btn btn-outline-success nav-icon" type="button" title="Install aplikasi" aria-label="Install aplikasi" style="display:none;">
                     <i class="fas fa-download"></i>
                 </button>
-                <button id="newSession" class="btn btn-outline-danger btn-sm" type="button">
-                    <i class="fas fa-rotate-left"></i> Sesi Baru
+                <button id="newSession" class="btn btn-outline-secondary" type="button" aria-label="Sesi baru">
+                    <i class="fas fa-rotate-left me-1"></i><span class="d-none d-sm-inline">Sesi Baru</span><span class="d-sm-none">Baru</span>
                 </button>
             </div>
         </div>
     </nav>
 
-    <main class="container py-4 py-md-5">
+    <main class="container page-shell py-3 py-md-5">
         <div class="row justify-content-center">
-            <div class="col-12 col-lg-10 col-xl-9">
-                <div class="card app-card overflow-hidden">
-                    <div class="card-body p-3 p-md-4">
-                        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
-                            <div>
-                                <div class="h4 mb-1">Rekap Skor Permainan 41</div>
-                                <div class="text-body-secondary small">Auto-save aktif di browser</div>
+            <div class="col-12">
+                <div class="card app-card">
+                    <div class="card-body">
+                        <header class="app-hero">
+                            <div class="hero-content">
+                                <div class="hero-topline">
+                                    <span class="eyebrow"><i class="fas fa-bolt"></i> Match center</span>
+                                    <span id="saveStatus" class="save-status" role="status">Auto-save aktif di browser</span>
+                                </div>
+                                <h1 class="app-title">Permainan <span>41.</span><br>Skor rapi, main seru.</h1>
+                                <p class="hero-subtitle">Catat setiap ronde, lihat siapa unggul, lalu bagikan hasil akhirnya.</p>
+                                <div class="step-progress">
+                                    <span id="stepBadge1" class="badge text-bg-primary">1. Pemain</span>
+                                    <span id="stepBadge2" class="badge text-bg-secondary">2. Nama</span>
+                                    <span id="stepBadge3" class="badge text-bg-secondary">3. Skor</span>
+                                </div>
                             </div>
-                            <div class="d-flex gap-2">
-                                <span id="stepBadge1" class="badge text-bg-primary">1. Pemain</span>
-                                <span id="stepBadge2" class="badge text-bg-secondary">2. Nama</span>
-                                <span id="stepBadge3" class="badge text-bg-secondary">3. Skor</span>
-                            </div>
-                        </div>
+                        </header>
+
+                        <div class="app-stage">
 
                         <div id="step1">
-                            <div class="row g-3 align-items-end">
+                            <div class="mb-4">
+                                <div class="stage-kicker">Langkah 01</div>
+                                <h2 class="stage-title">Siapa aja yang main?</h2>
+                                <p class="stage-description mb-0">Pilih jumlah pemain untuk memulai sesi baru.</p>
+                            </div>
+                            <div class="row g-3 align-items-end player-count-row">
                                 <div class="col-12 col-md-7">
                                     <label for="numPlayers" class="form-label fw-semibold">Jumlah pemain</label>
                                     <div class="input-group">
@@ -164,7 +73,6 @@
                                             <i class="fas fa-plus"></i>
                                         </button>
                                     </div>
-                                    <div class="form-text">Bisa 2 sampai 4 pemain.</div>
                                 </div>
                                 <div class="col-12 col-md-5 d-grid">
                                     <button id="nextStep1" class="btn btn-primary">
@@ -172,14 +80,20 @@
                                     </button>
                                 </div>
                             </div>
+                            <div class="form-text mt-2">Bisa 2 sampai 4 pemain.</div>
                         </div>
 
                         <div id="step2" style="display: none;">
+                            <div class="mb-4">
+                                <div class="stage-kicker">Langkah 02</div>
+                                <h2 class="stage-title">Kasih nama pemain</h2>
+                                <p class="stage-description mb-0">Biar rekap akhirnya gampang dibaca dan dibagikan.</p>
+                            </div>
                             <div class="mb-3">
                                 <div class="fw-semibold mb-2">Nama pemain</div>
                                 <div id="playerNames" class="row g-3"></div>
                             </div>
-                            <div class="d-grid d-md-flex justify-content-md-end gap-2">
+                            <div class="step-nav">
                                 <button id="backToStep1" class="btn btn-outline-secondary">
                                     <i class="fas fa-arrow-left me-1"></i> Kembali
                                 </button>
@@ -190,25 +104,50 @@
                         </div>
 
                         <div id="step3" style="display: none;">
-                            <div class="d-flex flex-column flex-md-row gap-2 align-items-md-center justify-content-between mb-3">
-                                <div id="scoreSummary" class="d-flex flex-wrap gap-2"></div>
-                                <div class="d-flex flex-wrap gap-2 justify-content-md-end">
-                                    <button id="addRow" class="btn btn-outline-primary">
-                                        <i class="fas fa-plus"></i> Tambah
+                            <div class="score-overview">
+                                <div>
+                                    <div class="score-section-head">
+                                        <div>
+                                            <div class="stage-kicker">Live scoreboard</div>
+                                            <h2 class="stage-title mb-0">Papan skor</h2>
+                                        </div>
+                                    </div>
+                                    <div id="scoreSummary" class="score-summary"></div>
+                                </div>
+                                <div class="score-actions">
+                                    <button id="addRow" class="btn btn-primary" type="button">
+                                        <i class="fas fa-plus me-1"></i> Tambah ronde
                                     </button>
-                                    <button id="showChart" class="btn btn-outline-info">
-                                        <i class="fas fa-chart-line"></i> Grafik
-                                    </button>
-                                    <button id="editAllPlayers" class="btn btn-outline-warning">
-                                        <i class="fas fa-edit"></i> Ubah Nama
-                                    </button>
-                                    <button id="finishGame" class="btn btn-success">
-                                        <i class="fas fa-check"></i> Selesai
-                                    </button>
+                                    <details id="scoreMore" class="score-more">
+                                        <summary>Menu</summary>
+                                        <div class="score-more-menu">
+                                            <button id="showChart" class="btn btn-outline-secondary" type="button"><i class="fas fa-chart-line me-2"></i>Grafik</button>
+                                            <button id="editAllPlayers" class="btn btn-outline-secondary" type="button"><i class="fas fa-edit me-2"></i>Ubah nama</button>
+                                            <button id="finishGame" class="btn text-danger" type="button"><i class="fas fa-check me-2"></i>Selesaikan game</button>
+                                        </div>
+                                    </details>
                                 </div>
                             </div>
 
-                            <div class="table-responsive">
+                            <div id="mobileScoreboard" class="mobile-scoreboard">
+                                <div id="mobileEmpty" class="mobile-empty">
+                                    <span class="mobile-empty-icon"><i class="fas fa-plus"></i></span>
+                                    <div class="fw-bold">Belum ada ronde</div>
+                                    <div class="stage-description">Tekan “Tambah ronde” untuk mulai mencatat skor.</div>
+                                </div>
+                                <div id="mobileCurrent"></div>
+                                <details id="roundHistory" class="round-history" hidden>
+                                    <summary>Ronde sebelumnya <span id="roundHistoryCount" class="text-body-secondary small"></span></summary>
+                                    <div id="roundHistoryList" class="round-history-list"></div>
+                                </details>
+                            </div>
+
+                            <div id="desktopEmpty" class="desktop-empty">
+                                <span class="desktop-empty-icon"><i class="fas fa-layer-group"></i></span>
+                                <div class="fw-bold">Siap mencatat ronde pertama?</div>
+                                <div class="stage-description">Tekan “Tambah ronde”, lalu masukkan skor setiap pemain.</div>
+                            </div>
+                            <div class="score-table-wrap">
                                 <table class="table table-bordered align-middle" id="resultsTable">
                                     <thead>
                                         <tr id="tableHeader"></tr>
@@ -220,32 +159,45 @@
                                 </table>
                             </div>
 
-                            <button id="fabAddRow" class="btn btn-primary fab-mobile" type="button" title="Tambah ronde">
-                                <i class="fas fa-plus"></i>
-                            </button>
+                            <div class="table-hint text-body-secondary small mt-2">Geser tabel ke samping jika pemain lain belum terlihat.</div>
 
-                            <div class="sticky-actions mt-3 p-3 rounded-3" style="display:none;" id="exportBar">
-                                <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
-                                    <div class="fw-semibold">Permainan selesai. Siap export.</div>
-                                    <div class="d-flex gap-2">
-                                        <button id="exportExcel" class="btn btn-success">
-                                            <i class="fas fa-file-excel"></i> Excel
+                            <section class="result-panel" style="display:none;" id="exportBar" aria-live="polite">
+                                <div class="result-content">
+                                    <div class="result-icon"><i class="fas fa-crown"></i></div>
+                                    <div class="result-eyebrow">Hasil akhir</div>
+                                    <h2 id="winnerNames" class="result-title"></h2>
+                                    <p id="winnerLead" class="result-lead mb-0"></p>
+                                    <div id="resultStats" class="result-stats"></div>
+                                    <div class="export-actions">
+                                        <button id="exportExcel" class="btn btn-light" type="button">
+                                            <i class="fas fa-file-excel me-1"></i> Excel
                                         </button>
-                                        <button id="exportPdf" class="btn btn-danger">
-                                            <i class="fas fa-file-pdf"></i> PDF
+                                        <button id="exportPdf" class="btn btn-outline-light" type="button">
+                                            <i class="fas fa-file-pdf me-1"></i> PDF
                                         </button>
-                                        <button id="shareWa" class="btn btn-success" title="Bagikan ke WhatsApp">
-                                            <i class="fab fa-whatsapp"></i> WA
+                                        <button id="shareWa" class="btn btn-outline-light" type="button" title="Bagikan ke WhatsApp">
+                                            <i class="fab fa-whatsapp me-1"></i> Bagikan
                                         </button>
                                     </div>
                                 </div>
-                            </div>
+                            </section>
+                        </div>
                         </div>
                     </div>
                 </div>
-                <div class="text-center text-body-secondary small mt-3">
-                    Tip: data auto-save, jadi aman kalau kepencet refresh.
-                </div>
+                <details class="session-tools mt-3">
+                    <summary><span><i class="fas fa-folder-open me-2"></i>Cadangan sesi</span></summary>
+                    <p class="text-body-secondary small mt-3 mb-2">Simpan data permainan ke file, lalu pulihkan kapan saja.</p>
+                    <div class="session-tool-actions">
+                        <button id="backupSession" class="btn btn-outline-primary" type="button">
+                            <i class="fas fa-download me-1"></i> Cadangkan
+                        </button>
+                        <button id="restoreSession" class="btn btn-outline-secondary" type="button">
+                            <i class="fas fa-upload me-1"></i> Pulihkan
+                        </button>
+                    </div>
+                    <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+                </details>
             </div>
         </div>
     </main>
@@ -298,8 +250,11 @@
     <script>
         const STORAGE_KEY = 'empatSatu_state_v1';
         const THEME_KEY = 'empatSatu_theme_v1';
+        const BACKUP_FORMAT = 'empat-satu-session';
+        const BACKUP_VERSION = 1;
         const SCORE_MIN = 0;
         const SCORE_MAX = 41;
+        let mobileInputId = 0;
 
         const el = {
             step1: document.getElementById('step1'),
@@ -338,6 +293,7 @@
             el.step1.style.display = step === 1 ? 'block' : 'none';
             el.step2.style.display = step === 2 ? 'block' : 'none';
             el.step3.style.display = step === 3 ? 'block' : 'none';
+            document.body.classList.toggle('is-playing', step === 3 && el.exportBar.style.display === 'none');
 
             el.stepBadge1.className = `badge ${step === 1 ? 'text-bg-primary' : 'text-bg-secondary'}`;
             el.stepBadge2.className = `badge ${step === 2 ? 'text-bg-primary' : 'text-bg-secondary'}`;
@@ -412,6 +368,10 @@
             el.tableBody.innerHTML = '';
             el.scoreSummary.innerHTML = '';
             el.exportBar.style.display = 'none';
+            document.getElementById('mobileCurrent').replaceChildren();
+            document.getElementById('roundHistoryList').replaceChildren();
+            document.getElementById('roundHistory').open = false;
+            syncMobileRounds();
 
             const thIndex = document.createElement('th');
             thIndex.textContent = 'Ke-';
@@ -442,6 +402,7 @@
             }
             const tdAction = document.createElement('td');
             el.totalRow.appendChild(tdAction);
+            setFinished(false);
         }
 
         function updateRowNumbers() {
@@ -449,7 +410,12 @@
             rows.forEach((row, index) => {
                 const tdIndex = row.querySelector('td');
                 if (tdIndex) tdIndex.textContent = index + 1;
+                const cardTitle = row.mobileCard?.querySelector('.round-card-title');
+                if (cardTitle) cardTitle.textContent = `Ronde ${index + 1}`;
+                const cardDelete = row.mobileCard?.querySelector('.round-card-delete');
+                if (cardDelete) cardDelete.setAttribute('aria-label', `Hapus ronde ${index + 1}`);
             });
+            syncMobileRounds();
         }
 
         function getTotals(numPlayers) {
@@ -469,21 +435,157 @@
             const totals = getTotals(numPlayers);
             const names = getPlayerNamesFromTable(numPlayers);
             const max = totals.length ? Math.max(...totals) : 0;
+            const rows = Array.from(el.tableBody.rows);
+            const ranks = totals.map(total => 1 + totals.filter(other => other > total).length);
+            const previousTotals = totals.slice();
+            if (rows.length > 1) {
+                const latest = rows[rows.length - 1];
+                for (let i = 1; i <= numPlayers; i++) {
+                    const value = parseInt(latest.querySelector(`input[data-player="${i}"]`)?.value, 10);
+                    if (!Number.isNaN(value)) previousTotals[i - 1] -= value;
+                }
+            }
+            const previousRanks = previousTotals.map(total => 1 + previousTotals.filter(other => other > total).length);
             el.scoreSummary.innerHTML = '';
+            el.scoreSummary.dataset.count = String(numPlayers);
 
             for (let i = 0; i < numPlayers; i++) {
                 const total = totals[i];
-                const isLeader = total === max && el.tableBody.querySelectorAll('tr').length > 0;
+                const isLeader = total === max && rows.length > 0;
 
                 const badge = document.createElement('div');
-                badge.className = `badge rounded-pill ${isLeader ? 'text-bg-success' : 'text-bg-secondary'} px-3 py-2`;
-                badge.innerHTML = `<span class="me-2">${names[i] || `Pemain ${i + 1}`}</span><span class="fw-semibold">${total}</span>`;
+                badge.className = `summary-chip${isLeader ? ' is-leader' : ''}`;
+                const name = document.createElement('span');
+                name.className = 'summary-name';
+                name.textContent = names[i] || `Pemain ${i + 1}`;
+                name.title = name.textContent;
+                const score = document.createElement('span');
+                score.className = 'summary-score';
+                score.textContent = String(total);
+                const unit = document.createElement('small');
+                unit.textContent = 'poin';
+                score.appendChild(unit);
+                const meta = document.createElement('div');
+                meta.className = 'summary-meta';
+                const rank = document.createElement('span');
+                rank.className = 'rank-number';
+                rank.textContent = `Peringkat #${ranks[i]}`;
+                meta.appendChild(rank);
+                if (rows.length > 1 && ranks[i] !== previousRanks[i]) {
+                    const change = document.createElement('span');
+                    const places = Math.abs(ranks[i] - previousRanks[i]);
+                    const wentUp = ranks[i] < previousRanks[i];
+                    change.className = `rank-change ${wentUp ? 'is-up' : 'is-down'}`;
+                    change.textContent = `${wentUp ? 'Naik' : 'Turun'} ${places}`;
+                    meta.appendChild(change);
+                }
+                if (rows.length > 0) badge.append(name, score, meta);
+                else badge.append(name, score);
                 el.scoreSummary.appendChild(badge);
             }
 
             for (let i = 1; i <= numPlayers; i++) {
                 el.totalRow.cells[i].textContent = totals[i - 1];
             }
+            syncMobileNames();
+        }
+
+        function syncMobileNames() {
+            const names = getPlayerNamesFromTable(getNumPlayers());
+            el.tableBody.querySelectorAll('tr').forEach(row => {
+                row.mobileCard?.querySelectorAll('.round-player label').forEach((label, index) => {
+                    label.textContent = names[index] || `Pemain ${index + 1}`;
+                    label.title = label.textContent;
+                });
+            });
+        }
+
+        function syncMobileRounds() {
+            const rows = Array.from(el.tableBody.rows);
+            const current = document.getElementById('mobileCurrent');
+            const history = document.getElementById('roundHistoryList');
+            const historyPanel = document.getElementById('roundHistory');
+            current.replaceChildren();
+            history.replaceChildren();
+
+            rows.forEach(row => {
+                row.classList.remove('is-latest-round');
+                row.mobileCard?.classList.remove('is-current');
+            });
+            const latest = rows.at(-1);
+            if (latest?.mobileCard) {
+                latest.classList.add('is-latest-round');
+                latest.mobileCard.classList.add('is-current');
+                current.appendChild(latest.mobileCard);
+            }
+            rows.slice(0, -1).reverse().forEach(row => {
+                if (row.mobileCard) history.appendChild(row.mobileCard);
+            });
+
+            document.getElementById('mobileEmpty').hidden = rows.length > 0;
+            document.getElementById('desktopEmpty').hidden = rows.length > 0;
+            document.querySelector('.score-table-wrap').hidden = rows.length === 0;
+            historyPanel.hidden = rows.length < 2;
+            document.getElementById('roundHistoryCount').textContent = `${Math.max(0, rows.length - 1)} ronde`;
+        }
+
+        function createMobileRoundCard(row, numPlayers) {
+            const card = document.createElement('article');
+            card.className = 'round-card';
+            const head = document.createElement('div');
+            head.className = 'round-card-head';
+            const title = document.createElement('div');
+            title.className = 'round-card-title';
+            title.textContent = `Ronde ${el.tableBody.rows.length}`;
+            const heading = document.createElement('div');
+            heading.className = 'round-card-heading';
+            const currentTag = document.createElement('span');
+            currentTag.className = 'round-current-tag';
+            currentTag.textContent = 'Terbaru';
+            heading.append(title, currentTag);
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'btn btn-outline-danger round-card-delete';
+            remove.setAttribute('aria-label', `Hapus ronde ${el.tableBody.rows.length}`);
+            remove.innerHTML = '<i class="fas fa-trash-alt"></i>';
+            remove.addEventListener('click', () => row.querySelector('.btn-outline-danger')?.click());
+            head.append(heading, remove);
+
+            const grid = document.createElement('div');
+            grid.className = 'round-player-grid';
+            for (let i = 1; i <= numPlayers; i++) {
+                const field = document.createElement('div');
+                field.className = 'round-player';
+                const label = document.createElement('label');
+                const input = document.createElement('input');
+                const tableInput = row.querySelector(`input[data-player="${i}"]`);
+                input.id = `mobile-score-${++mobileInputId}`;
+                input.type = 'text';
+                input.inputMode = 'numeric';
+                input.autocomplete = 'off';
+                input.className = 'form-control text-center round-score-input';
+                input.value = tableInput.value;
+                label.htmlFor = input.id;
+                label.textContent = document.getElementById(`playerTableName${i}`)?.textContent || `Pemain ${i}`;
+                input.addEventListener('input', () => {
+                    tableInput.value = input.value;
+                    tableInput.dispatchEvent(new Event('input', { bubbles: true }));
+                    input.value = tableInput.value;
+                });
+                input.addEventListener('keydown', event => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        const next = field.nextElementSibling?.querySelector('input');
+                        if (next) { next.focus(); next.select(); }
+                        else input.blur();
+                    }
+                });
+                tableInput.mobileMirror = input;
+                field.append(label, input);
+                grid.appendChild(field);
+            }
+            card.append(head, grid);
+            row.mobileCard = card;
         }
 
         function createScoreInput(playerIndex, initialValue) {
@@ -510,6 +612,10 @@
                 const finalValue = input.value === '' ? NaN : parseInt(input.value, 10);
                 if (!Number.isNaN(finalValue) && (finalValue < SCORE_MIN || finalValue > SCORE_MAX)) input.classList.add('input-error');
                 else input.classList.remove('input-error');
+                if (input.mobileMirror) {
+                    input.mobileMirror.value = input.value;
+                    input.mobileMirror.classList.toggle('input-error', input.classList.contains('input-error'));
+                }
                 renderSummary(getNumPlayers());
                 saveStateDebounced();
             });
@@ -528,7 +634,7 @@
             return input;
         }
 
-        function addRow(scores) {
+        function addRow(scores, deferRender = false) {
             const numPlayers = getNumPlayers();
             const newRow = document.createElement('tr');
 
@@ -551,8 +657,11 @@
             deleteBtn.type = 'button';
             deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
             deleteBtn.addEventListener('click', () => {
-                newRow.dataset.originalDisplay = newRow.style.display;
-                newRow.style.display = 'none';
+                const nextRow = newRow.nextSibling;
+                newRow.remove();
+                updateRowNumbers();
+                renderSummary(getNumPlayers());
+                saveStateDebounced();
 
                 Swal.fire({
                     toast: true,
@@ -565,18 +674,12 @@
                     cancelButtonColor: '#0d6efd',
                     timer: 5000,
                     timerProgressBar: true,
-                    didOpen: () => { renderSummary(getNumPlayers()); saveStateDebounced(); }
                 }).then(result => {
                     if (result.dismiss === Swal.DismissReason.cancel) {
-                        newRow.style.display = newRow.dataset.originalDisplay || '';
-                        newRow.removeAttribute('data-original-display');
+                        el.tableBody.insertBefore(newRow, nextRow?.parentNode === el.tableBody ? nextRow : null);
                         updateRowNumbers();
                         renderSummary(getNumPlayers());
-                        saveStateDebounced();
-                    } else {
-                        newRow.remove();
-                        updateRowNumbers();
-                        renderSummary(getNumPlayers());
+                        if (el.exportBar.style.display !== 'none') setFinished(true);
                         saveStateDebounced();
                     }
                 });
@@ -584,18 +687,19 @@
             tdDelete.appendChild(deleteBtn);
             newRow.appendChild(tdDelete);
 
-            setupSwipe(newRow);
-
             el.tableBody.appendChild(newRow);
-
-            const firstInput = newRow.querySelector('input');
-            if (firstInput && !scores) {
-                firstInput.focus();
-                firstInput.select();
+            createMobileRoundCard(newRow, numPlayers);
+            if (!deferRender) {
+                syncMobileRounds();
+                const firstInput = window.matchMedia('(max-width: 767.98px)').matches
+                    ? newRow.mobileCard.querySelector('input') : newRow.querySelector('input');
+                if (firstInput && !scores) {
+                    firstInput.focus();
+                    firstInput.select();
+                }
+                renderSummary(numPlayers);
+                saveStateDebounced();
             }
-
-            renderSummary(numPlayers);
-            saveStateDebounced();
         }
 
         function validateNames(numPlayers) {
@@ -613,30 +717,74 @@
             }
 
             let ok = true;
+            let firstInvalid = null;
             el.tableBody.querySelectorAll('input.score-input').forEach(input => {
                 if (!input.value.trim()) {
                     ok = false;
+                    firstInvalid ||= input;
                     input.classList.add('input-error');
+                    input.mobileMirror?.classList.add('input-error');
                 } else {
                     input.classList.remove('input-error');
+                    input.mobileMirror?.classList.remove('input-error');
                 }
             });
 
-            if (!ok) return { ok: false, message: 'Masih ada input skor yang kosong.' };
+            if (!ok) {
+                const mirror = firstInvalid?.mobileMirror;
+                if (mirror && document.getElementById('roundHistoryList').contains(mirror)) {
+                    document.getElementById('roundHistory').open = true;
+                }
+                return { ok: false, message: 'Masih ada input skor yang kosong. Periksa juga ronde sebelumnya.' };
+            }
             return { ok: true };
         }
 
         function setFinished(finished) {
             const numPlayers = getNumPlayers();
+            document.querySelector('.score-actions').style.display = finished ? 'none' : '';
+            document.body.classList.toggle('is-playing', !finished && el.step3.style.display !== 'none');
+            document.getElementById('scoreMore').open = false;
             document.getElementById('addRow').disabled = finished;
-            document.getElementById('fabAddRow').style.display = finished ? 'none' : '';
             document.getElementById('finishGame').disabled = finished;
             document.getElementById('editAllPlayers').disabled = finished;
             document.getElementById('showChart').disabled = finished;
             el.tableBody.querySelectorAll('button').forEach(btn => btn.disabled = finished);
             el.tableBody.querySelectorAll('input').forEach(input => input.disabled = finished);
+            document.querySelectorAll('.round-card button, .round-card input').forEach(control => control.disabled = finished);
+            if (finished) {
+                el.tableBody.querySelectorAll('tr').forEach(row => {
+                    row.classList.remove('is-latest-round');
+                    row.mobileCard?.classList.remove('is-current');
+                });
+            }
             el.exportBar.style.display = finished ? 'block' : 'none';
             renderSummary(numPlayers);
+            if (finished) renderWinner();
+            else el.exportBar.classList.remove('is-revealed');
+        }
+
+        function renderWinner() {
+            const totals = getTotals(getNumPlayers());
+            const names = getPlayerNamesFromTable(getNumPlayers());
+            const max = Math.max(...totals);
+            const winners = totals.map((score, index) => score === max ? names[index] : null).filter(Boolean);
+            const second = Math.max(...totals.filter(score => score < max));
+            const isTie = winners.length > 1;
+            document.getElementById('winnerNames').textContent = isTie ? `${winners.join(' & ')} seri!` : `${winners[0]} menang!`;
+            document.getElementById('winnerLead').textContent = isTie
+                ? `Skor tertinggi sama, masing-masing ${max} poin.`
+                : `Unggul ${max - second} poin dari posisi berikutnya.`;
+            const stats = document.getElementById('resultStats');
+            stats.replaceChildren();
+            [`${max} poin tertinggi`, `${el.tableBody.rows.length} ronde dimainkan`, `${getNumPlayers()} pemain`].forEach(value => {
+                const pill = document.createElement('span');
+                pill.className = 'result-stat';
+                pill.textContent = value;
+                stats.appendChild(pill);
+            });
+            el.exportBar.classList.remove('is-revealed');
+            requestAnimationFrame(() => el.exportBar.classList.add('is-revealed'));
         }
 
         function getNumPlayers() {
@@ -666,7 +814,7 @@
                 });
             }
 
-            const finished = el.exportBar.style.display !== 'none';
+            const finished = step === 3 && el.exportBar.style.display !== 'none';
 
             return { step, numPlayers, playerNames, rounds, finished };
         }
@@ -674,8 +822,84 @@
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(getState()));
-            } catch (e) {}
+                document.getElementById('saveStatus').textContent = 'Auto-save aktif di browser';
+                document.getElementById('saveStatus').classList.remove('is-error');
+            } catch (e) {
+                document.getElementById('saveStatus').textContent = 'Auto-save gagal. Cadangkan sesi agar data tidak hilang.';
+                document.getElementById('saveStatus').classList.add('is-error');
+            }
         }
+
+        function validateBackup(backup) {
+            if (!backup || backup.format !== BACKUP_FORMAT || backup.version !== BACKUP_VERSION) {
+                throw new Error('Format atau versi berkas cadangan tidak dikenali.');
+            }
+
+            const state = backup.state;
+            if (!state || !Number.isInteger(state.step) || state.step < 1 || state.step > 3 ||
+                !Number.isInteger(state.numPlayers) || state.numPlayers < 2 || state.numPlayers > 4 ||
+                !Array.isArray(state.playerNames) || !Array.isArray(state.rounds) ||
+                state.playerNames.length > state.numPlayers || state.rounds.length > 1000 ||
+                typeof state.finished !== 'boolean' || (state.finished && state.step !== 3) ||
+                (state.step !== 3 && state.rounds.length > 0)) {
+                throw new Error('Isi berkas cadangan tidak valid.');
+            }
+
+            if (state.playerNames.some(name => typeof name !== 'string' || name.length > 200) ||
+                (state.step === 3 && (state.playerNames.length !== state.numPlayers ||
+                    state.playerNames.some(name => !name.trim()))) ||
+                state.rounds.some(round => !Array.isArray(round) || round.length !== state.numPlayers ||
+                    round.some(score => score !== '' && (!Number.isInteger(score) || score < SCORE_MIN || score > SCORE_MAX))) ||
+                (state.finished && (state.rounds.length === 0 || state.rounds.some(round => round.includes(''))))) {
+                throw new Error('Nama pemain atau skor dalam berkas cadangan tidak valid.');
+            }
+
+            return state;
+        }
+
+        document.getElementById('backupSession').addEventListener('click', () => {
+            const backup = {
+                format: BACKUP_FORMAT,
+                version: BACKUP_VERSION,
+                exportedAt: new Date().toISOString(),
+                state: getState()
+            };
+            const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `empat-satu-sesi-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+        });
+
+        const restoreFile = document.getElementById('restoreFile');
+        document.getElementById('restoreSession').addEventListener('click', () => restoreFile.click());
+        restoreFile.addEventListener('change', async () => {
+            const file = restoreFile.files?.[0];
+            if (!file) return;
+            try {
+                if (file.size > 1024 * 1024) throw new Error('Berkas cadangan terlalu besar (maksimal 1 MB).');
+                const state = validateBackup(JSON.parse(await file.text()));
+                const result = await Swal.fire({
+                    icon: 'warning',
+                    title: 'Pulihkan sesi?',
+                    text: 'Sesi saat ini akan diganti dengan data dari berkas cadangan.',
+                    showCancelButton: true,
+                    confirmButtonText: 'Ya, pulihkan',
+                    cancelButtonText: 'Batal'
+                });
+                if (!result.isConfirmed) return;
+                applyState(state);
+                saveState();
+                await Swal.fire({ icon: 'success', title: 'Sesi dipulihkan' });
+            } catch (error) {
+                await Swal.fire({ icon: 'error', title: 'Gagal memulihkan sesi', text: error.message });
+            } finally {
+                restoreFile.value = '';
+            }
+        });
 
         function clearState() {
             try {
@@ -690,11 +914,15 @@
             buildPlayerInputs(numPlayers, state?.playerNames || []);
 
             if (state?.step === 1) {
+                el.exportBar.style.display = 'none';
+                document.querySelector('.score-actions').style.display = '';
                 setStep(1);
                 return;
             }
 
             if (state?.step === 2) {
+                el.exportBar.style.display = 'none';
+                document.querySelector('.score-actions').style.display = '';
                 setStep(2);
                 return;
             }
@@ -703,7 +931,8 @@
             buildTable(numPlayers, names);
             setStep(3);
 
-            (state?.rounds || []).forEach(r => addRow(r));
+            (state?.rounds || []).forEach(r => addRow(r, true));
+            syncMobileRounds();
             setFinished(!!state?.finished);
         }
 
@@ -801,9 +1030,15 @@
 
         document.getElementById('saveAllChanges').addEventListener('click', () => {
             const numPlayers = getNumPlayers();
+            const newNames = Array.from({ length: numPlayers }, (_, index) =>
+                (document.getElementById(`playerName${index + 1}`)?.value || '').trim());
+            if (newNames.some(name => !name)) {
+                Swal.fire({ icon: 'error', title: 'Nama belum lengkap', text: 'Nama setiap pemain wajib diisi.' });
+                return;
+            }
             let changesMade = false;
             for (let i = 1; i <= numPlayers; i++) {
-                const newName = (document.getElementById(`playerName${i}`)?.value || '').trim();
+                const newName = newNames[i - 1];
                 const current = (document.getElementById(`playerTableName${i}`)?.textContent || '').trim();
                 if (newName !== current) {
                     document.getElementById(`playerTableName${i}`).textContent = newName;
@@ -839,17 +1074,8 @@
             if (!res.isConfirmed) return;
 
             setFinished(true);
-            const totals = getTotals(numPlayers);
-            const names = getPlayerNamesFromTable(numPlayers);
-            const max = Math.max(...totals);
-            const winners = totals.map((t, i) => (t === max ? (names[i] || `Pemain ${i + 1}`) : null)).filter(Boolean);
-
-            Swal.fire({
-                icon: 'success',
-                title: 'Permainan selesai',
-                html: `Pemenang (skor tertinggi): <b>${winners.join(', ')}</b><br>Total: ${totals.join(' - ')}`
-            });
             saveState();
+            el.exportBar.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
         });
 
         document.getElementById('exportExcel').addEventListener('click', () => {
@@ -1060,7 +1286,7 @@
         });
 
         let scoreChart = null;
-        const chartColors = ['#0d6efd', '#dc3545', '#198754', '#ffc107'];
+        const chartColors = ['#6250dc', '#e77879', '#3b9c88', '#d6ad42'];
 
         function updateChart() {
             const numPlayers = getNumPlayers();
@@ -1136,6 +1362,7 @@
         }
 
         document.getElementById('showChart').addEventListener('click', () => {
+            document.getElementById('scoreMore').open = false;
             updateChart();
             const chartModal = new bootstrap.Modal(document.getElementById('chartModal'));
             chartModal.show();
@@ -1148,53 +1375,17 @@
             }
         });
 
-        document.getElementById('fabAddRow').addEventListener('click', () => addRow());
-
-        function setupSwipe(row) {
-            let startX = 0;
-            let currentX = 0;
-            let swiping = false;
-
-            row.addEventListener('touchstart', e => {
-                if (e.touches.length === 1) {
-                    startX = e.touches[0].clientX;
-                    swiping = false;
-                }
-            }, { passive: true });
-
-            row.addEventListener('touchmove', e => {
-                if (e.touches.length === 1) {
-                    currentX = e.touches[0].clientX;
-                    const diff = startX - currentX;
-                    if (diff > 10) {
-                        swiping = true;
-                        row.style.transform = `translateX(${-Math.min(diff, 80)}px)`;
-                        row.style.transition = 'none';
-                        row.style.opacity = 1 - Math.min(diff / 200, 0.5);
-                    }
-                }
-            }, { passive: true });
-
-            row.addEventListener('touchend', () => {
-                if (!swiping) return;
-                const diff = startX - currentX;
-                row.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
-                row.style.transform = '';
-                row.style.opacity = '';
-
-                if (diff > 80) {
-                    const deleteBtn = row.querySelector('.btn-outline-danger');
-                    if (deleteBtn) deleteBtn.click();
-                }
-                swiping = false;
-                startX = 0;
-                currentX = 0;
-            }, { passive: true });
-        }
-
         el.themeToggle.addEventListener('click', () => {
             const current = document.documentElement.getAttribute('data-bs-theme') || 'light';
             setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        document.addEventListener('click', event => {
+            const menu = document.getElementById('scoreMore');
+            if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+        document.getElementById('scoreMore').querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', () => { document.getElementById('scoreMore').open = false; });
         });
 
         el.newSession.addEventListener('click', async () => {

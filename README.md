@@ -8,14 +8,18 @@ Proyek ini adalah sebuah aplikasi berbasis web untuk merekap hasil permainan kar
 - Memasukkan nama pemain berdasarkan jumlah pemain.
 - Menambahkan permainan dan masukan skor untuk setiap permainan.
 - Validasi input skor (antara 0 dan 41).
-- Menghapus baris permainan dengan undo (toast Urungkan 5 detik) + swipe-to-delete di HP.
+- Menghapus ronde dengan undo (toast Urungkan 5 detik).
 - Mengubah nama pemain.
 - Menjumlahkan skor otomatis.
 - Validasi input skor kosong.
 - Auto-save sesi di browser + opsi lanjutkan sesi terakhir.
-- Menampilkan ringkasan total skor dan pemenang (skor tertinggi).
+- Cadangkan sesi ke JSON dan pulihkan di browser atau perangkat lain.
+- Menampilkan papan skor dengan peringkat dan perubahan posisi pemain, panel pemenang, selisih skor, dan ringkasan hasil akhir.
 - Grafik skor per ronde (line chart).
-- Floating tombol "+" tambah ronde (mobile-friendly).
+- Kartu input ronde terbaru khusus ponsel, riwayat ronde yang bisa dibuka, serta tombol Tambah ronde yang selalu mudah dijangkau.
+- Menu aksi sekunder untuk grafik, ubah nama, dan menyelesaikan permainan.
+- Tema terang dan gelap dengan identitas visual sendiri di atas Bootstrap.
+- Ikon aplikasi 41 dengan warna yang konsisten di favicon dan PWA.
 - Auto-focus input dan keyboard Enter/Tab navigasi antar pemain.
 - Mengekspor hasil permainan ke format Excel.
 - Mengekspor hasil permainan ke format PDF.
@@ -26,14 +30,17 @@ Proyek ini adalah sebuah aplikasi berbasis web untuk merekap hasil permainan kar
 1. Buka link [bit.ly/empatSatu](https://bit.ly/empatSatu) di browser.
 2. Masukkan jumlah pemain.
 3. Masukkan nama pemain.
-4. Tambahkan dan masukan skor untuk setiap permainan.
-5. Setelah selesai, klik "Selesai Permainan".
+4. Klik "Tambah ronde", lalu isi skor setiap pemain. Di HP, ronde sebelumnya bisa dibuka lewat "Ronde sebelumnya".
+5. Setelah selesai, buka "Menu" lalu klik "Selesaikan game".
 6. Ekspor hasil permainan ke format Excel atau PDF dengan mengklik tombol yang sesuai.
 7. Jika tidak sengaja refresh, pilih "Lanjutkan" ketika muncul prompt untuk melanjutkan sesi terakhir.
+8. Klik "Cadangkan sesi" untuk mengunduh data yang bisa dipulihkan. Klik "Pulihkan sesi" dan pilih berkas JSON tersebut untuk mengganti sesi saat ini.
+
+Auto-save hanya tersimpan di browser yang dipakai. Simpan berkas cadangan jika ingin memindahkan sesi atau menjaga data saat penyimpanan browser dibersihkan.
 
 ## Teknologi yang Digunakan
 - HTML
-- CSS (Bootstrap 5)
+- CSS khusus dengan Bootstrap 5 sebagai fondasi komponen
 - JavaScript
 - [SweetAlert2](https://sweetalert2.github.io/)
 - [jsPDF](https://github.com/parallax/jsPDF)
@@ -66,6 +73,10 @@ Proyek ini adalah sebuah aplikasi berbasis web untuk merekap hasil permainan kar
 - v1.6.0, tambah fitur PWA (manifest.json, service worker, installable, offline) - 16 Mei 2026
 - v1.7.0, tambah fitur grafik (Chart.js), swipe-to-delete mobile, auto-focus + keyboard navigasi, floating tombol tambah - 16 Mei 2026
 - v1.8.0, tambah fitur undo hapus baris, share langsung ke WhatsApp dengan PDF - 16 Mei 2026
+
+- v1.8.1, ringkas format teks berbagi WhatsApp - 16 Mei 2026
+
+- v1.9.0, perbarui tampilan, papan skor, input ronde di ponsel, cadangan sesi, dan ikon PWA - 7 Desember 2026
 
 ## Kontribusi
 Jika Anda ingin berkontribusi pada proyek ini, silakan fork repositori ini dan buat pull request dengan perubahan yang Anda usulkan. Semua kontribusi sangat dihargai!
